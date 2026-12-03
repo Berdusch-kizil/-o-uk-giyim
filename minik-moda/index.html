@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1f2547" />
+    <title>Minik Moda | Çocuk Giyim</title>
+
+    <!-- Yazı tipleri: başlıklar Bricolage Grotesque, metinler Figtree (ikisi de Türkçe karakterleri destekler) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-bulut font-sans text-gece antialiased">
+    <!-- Sadık müşteri banner'ı buraya basılır (sayfanın en üstü) -->
+    <div id="banner-root"></div>
+
+    <header class="sticky top-0 z-30 bg-gece text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="/" class="flex items-center gap-3 font-display text-2xl font-extrabold tracking-tight">
+          <!-- Marka işareti: üç küçük kemer -->
+          <svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true">
+            <path d="M0 24V8a4 4 0 0 1 8 0v16z" class="fill-orkide" />
+            <path d="M11 24V6a4 4 0 0 1 8 0v18z" class="fill-deniz" />
+            <path d="M22 24V10a4 4 0 0 1 8 0v14z" class="fill-tereyagi" />
+          </svg>
+          Minik Moda
+        </a>
+        <button
+          id="cart-open"
+          type="button"
+          class="relative rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white ring-1 ring-white/30 transition hover:bg-white/20"
+        >
+          Sepet
+          <span
+            id="cart-badge"
+            class="absolute -right-2 -top-2 hidden min-w-6 rounded-full bg-tereyagi px-1.5 text-center text-xs font-bold leading-6 text-gece"
+          >0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero: koyu zemin, üç kemer (her biri bir kategoriye kısayol) -->
+    <section class="bg-gece text-white">
+      <div class="mx-auto grid max-w-6xl items-end gap-10 px-4 pt-8 md:grid-cols-[1.1fr_1fr] md:pt-16">
+        <div class="pb-2 md:pb-20">
+          <h1 class="text-balance font-display text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.96] tracking-tight">
+            Bugün ne giyecekler?
+          </h1>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-white/75">
+            Kız, erkek ve bebek giyimi. Bedeni seçin, sepete ekleyin, siparişi WhatsApp'tan tamamlayın.
+          </p>
+          <a
+            href="#koleksiyon"
+            class="mt-8 inline-flex rounded-full bg-tereyagi px-6 py-3 font-semibold text-gece transition hover:bg-white"
+          >Koleksiyonu gör</a>
+        </div>
+
+        <div id="hero-arches" class="mx-auto flex w-full max-w-md items-end gap-3 md:max-w-none md:gap-4"></div>
+      </div>
+    </section>
+
+    <main id="koleksiyon" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-14">
+      <div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight">Koleksiyon</h2>
+        <p id="result-count" class="text-sm text-gece/70" aria-live="polite"></p>
+      </div>
+
+      <nav id="category-filter" class="mb-10 flex flex-wrap gap-2" aria-label="Kategori filtresi"></nav>
+
+      <div id="product-grid" class="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4"></div>
+
+      <!-- Gerçekten sıralı bir süreç olduğu için numaralı -->
+      <section class="mt-24 border-t border-gece/10 pt-12" aria-labelledby="nasil-baslik">
+        <h2 id="nasil-baslik" class="font-display text-2xl font-extrabold tracking-tight">Nasıl sipariş verilir?</h2>
+        <ol class="mt-8 grid gap-8 md:grid-cols-3">
+          <li class="flex gap-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-orkide font-display text-lg font-extrabold">1</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">Bedeni seçin</h3>
+              <p class="mt-1 max-w-xs text-gece/75">Ürün kartından bir beden ya da yaş seçin.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-deniz font-display text-lg font-extrabold">2</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">Sepete ekleyin</h3>
+              <p class="mt-1 max-w-xs text-gece/75">Beden seçmeden ekleme yapılamaz, böylece yanlış beden gelmez.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-tereyagi font-display text-lg font-extrabold">3</span>
+            <div>
+              <h3 class="font-display text-lg font-bold">WhatsApp'tan gönderin</h3>
+              <p class="mt-1 max-w-xs text-gece/75">Sipariş özeti hazır mesaj olarak açılır, göndermeniz yeterli.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="bg-gece text-white/80">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 text-sm md:flex-row md:items-center md:justify-between">
+        <p class="font-display text-lg font-extrabold text-white">Minik Moda</p>
+        <p>Siparişler WhatsApp üzerinden alınır. Üyelik veya ödeme bilgisi gerekmez.</p>
+        <p class="text-white/60">Ürün görselleri yapay zekayla üretilmiştir.</p>
+      </div>
+    </footer>
+
+    <!-- Sepet çekmecesi -->
+    <div
+      id="cart-overlay"
+      data-open="false"
+      class="pointer-events-none fixed inset-0 z-40 bg-gece/50 opacity-0 transition-opacity data-[open=true]:pointer-events-auto data-[open=true]:opacity-100"
+    ></div>
+
+    <aside
+      id="cart-drawer"
+      data-open="false"
+      aria-hidden="true"
+      aria-label="Sepet"
+      class="invisible fixed inset-y-0 right-0 z-50 flex w-full max-w-md translate-x-full flex-col rounded-l-3xl bg-bulut shadow-2xl transition-[transform,visibility] duration-300 data-[open=true]:visible data-[open=true]:translate-x-0"
+    >
+      <div class="flex items-center justify-between px-6 py-5">
+        <h2 class="font-display text-2xl font-extrabold tracking-tight">Sepetim</h2>
+        <button
+          id="cart-close"
+          type="button"
+          aria-label="Sepeti kapat"
+          class="grid size-10 place-items-center rounded-full text-gece/70 transition hover:bg-gece/10"
+        >✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-6">
+        <p id="cart-empty" class="py-16 text-center text-gece/70">Sepetiniz boş. Beğendiğiniz bir ürünün bedenini seçip ekleyin.</p>
+        <ul id="cart-items"></ul>
+      </div>
+
+      <div class="border-t border-gece/10 px-6 py-5">
+        <div class="mb-4 flex items-center justify-between font-display text-xl font-extrabold">
+          <span>Toplam</span>
+          <span id="cart-total">₺0,00</span>
+        </div>
+        <button
+          id="checkout-btn"
+          type="button"
+          disabled
+          class="w-full rounded-full bg-whatsapp px-4 py-3.5 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+        >Siparişi Tamamla (WhatsApp)</button>
+        <button
+          id="cart-clear"
+          type="button"
+          disabled
+          class="mt-2 w-full rounded-full px-4 py-2.5 text-sm text-gece/70 transition hover:bg-gece/10 disabled:cursor-not-allowed disabled:opacity-40"
+        >Sepeti Boşalt</button>
+      </div>
+    </aside>
+
+    <!-- Bildirimler -->
+    <div id="toast-root" class="pointer-events-none fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 flex-col items-center gap-2"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
